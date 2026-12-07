@@ -1099,6 +1099,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .psN .wk .pts li { font-size: 20px; margin-bottom: 10px; }
 .psN .wk > div { padding: 22px 24px; }
 .psN .xn { margin: 12px 0 22px; }
+/* 에코터틀 ①(psG만, psN 없음) 팝업을 나머지 문제 해결 팝업과 같은 크기로 통일 (2026-12-07) */
+.psG:not(.psN) .xp p { font-size: 19px; }
+.psG:not(.psN) .xp > li:not(.xa) { padding: 22px 24px; }
+.psG:not(.psN) .wk .pts li { font-size: 20px; margin-bottom: 10px; }
+.psG:not(.psN) .wk > div { padding: 22px 24px; }
+.psG:not(.psN) .xn { margin: 12px 0 22px; }
 .ps4 .cms img { aspect-ratio: 16 / 10; object-fit: cover; padding: 0; border: 0; }
 .psN .cfl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .psN .cfl li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; border-radius: 10px; background: #F5F8FD; font-size: 19px; }

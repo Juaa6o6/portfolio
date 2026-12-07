@@ -22,7 +22,13 @@
     if (["ArrowRight", "PageDown", " "].includes(e.key)) go(cur + 1);
     if (["ArrowLeft", "PageUp"].includes(e.key)) go(cur - 1);
   });
-  const hashIndex = () => Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);
+  // #번호 또는 #이름(data-name, 예: #echoturtle) → 장 위치
+  const hashIndex = () => {
+    const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const named = slides.findIndex((s) => s.dataset.name === h);
+    if (named >= 0) return named;
+    return Math.max(0, (parseInt(h) || 1) - 1);
+  };
   addEventListener("hashchange", () => go(hashIndex()));
 
   // 영상 클릭 재생/일시정지
