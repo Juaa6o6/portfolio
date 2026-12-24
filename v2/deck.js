@@ -38,6 +38,7 @@
   // 좌우 가장자리(96px): 커서가 ← → 동그라미로 바뀌고, 클릭하면 이전/다음 장
   const ecur = document.createElement("div");
   ecur.className = "ecur";
+  ecur.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 12h18M14.5 5.5 21 12l-6.5 6.5"/></svg>`;
   document.body.appendChild(ecur);
   const edgeDir = (e) => { // -1 이전, 1 다음, 0 해당 없음
     if (deck.classList.contains("mdl-on") || document.body.classList.contains("editing")) return 0;
@@ -53,7 +54,7 @@
     const d = e.pointerType === "mouse" ? edgeDir(e) : 0;
     document.documentElement.classList.toggle("edge", d !== 0);
     if (!d) return;
-    ecur.textContent = d < 0 ? "←" : "→";
+    ecur.classList.toggle("prev", d < 0);
     ecur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
   };
   addEventListener("pointermove", edgeMove);
