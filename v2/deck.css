@@ -41,11 +41,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- 최소 UI: 쪽 번호 + 이동 ---------- */
 .ui { position: absolute; inset: 72px var(--px) auto auto; z-index: 50; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 500; letter-spacing: .08em; color: var(--g2); transition: color .6s; }
 .deck.is-dark .ui { color: var(--g1); }
-.ui button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; opacity: .35; transition: opacity .3s; font-size: 15px; }
+.ui button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; opacity: .6; font-weight: 600; transition: opacity .3s; font-size: 15px; }
 .ui button:hover { opacity: 1; }
 .ui .fs { width: auto; padding: 0 14px; border-radius: 99px; }
 .deck:has(.rgc.on) .ui, .deck:has(.rgc.on) .ui .no b { color: var(--white); } /* 로건 표지: 짙은 파랑 배경 */
-.ui .ct { opacity: .6; font-weight: 600; }
 .deck:has(.etc.on, .mfc.on) .ui :is(button, .no) { opacity: 1; color: var(--ink); background: rgba(255,255,255,.88); border-color: transparent; } /* 사진 배경 표지 */
 .deck:has(.etc.on, .mfc.on) .ui .no { height: 40px; display: flex; align-items: center; gap: .3em; padding: 0 14px; border-radius: 99px; }
 .deck:has(.etc.on, .mfc.on) .ui button:hover { background: var(--white); }
