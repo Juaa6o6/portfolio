@@ -35,6 +35,35 @@
   };
   addEventListener("hashchange", () => go(hashIndex()));
 
+  // 좌우 가장자리(96px): 커서가 ← → 동그라미로 바뀌고, 클릭하면 이전/다음 장
+  const ecur = document.createElement("div");
+  ecur.className = "ecur";
+  document.body.appendChild(ecur);
+  const edgeDir = (e) => { // -1 이전, 1 다음, 0 해당 없음
+    if (deck.classList.contains("mdl-on") || document.body.classList.contains("editing")) return 0;
+    if (e.target.closest?.("a, button, .vplay, [data-open], [data-k], .edit-bar")) return 0;
+    const r = deck.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) return 0;
+    const x = ((e.clientX - r.left) / r.width) * 1920;
+    const d = x < 96 ? -1 : x > 1824 ? 1 : 0;
+    return cur + d < 0 || cur + d >= slides.length ? 0 : d;
+  };
+  const edgeOff = () => document.documentElement.classList.remove("edge");
+  const edgeMove = (e) => {
+    const d = e.pointerType === "mouse" ? edgeDir(e) : 0;
+    document.documentElement.classList.toggle("edge", d !== 0);
+    if (!d) return;
+    ecur.textContent = d < 0 ? "←" : "→";
+    ecur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  };
+  addEventListener("pointermove", edgeMove);
+  document.documentElement.addEventListener("pointerleave", edgeOff);
+  addEventListener("keydown", edgeOff);
+  addEventListener("click", (e) => {
+    if (!String(getSelection()).trim()) { const d = edgeDir(e); if (d) go(cur + d); }
+    edgeMove(e); // 첫 장·마지막 장에 닿으면 원래 커서로
+  });
+
   // 영상 클릭 재생/일시정지
   deck.querySelectorAll("video").forEach((v) => {
     const f = v.parentElement; f.classList.add("vplay");
