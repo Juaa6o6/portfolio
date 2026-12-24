@@ -11,9 +11,10 @@
   const tocI = slides.findIndex((s) => s.classList.contains("toc")); // 목차 장 (CONTENTS 버튼·C 키)
 
   // 최소 UI
+  const arrow = `<svg viewBox="0 0 24 24"><path d="M3 12h18M14.5 5.5 21 12l-6.5 6.5"/></svg>`; // 오른쪽 화살표 (이전은 CSS로 뒤집음)
   const ui = document.createElement("div");
   ui.className = "ui";
-  ui.innerHTML = `<button class="fs ct" title="목차로 (C)">CONTENTS</button><button class="fs" title="전체화면">FULL</button><button class="pv" title="이전 장">←</button><span class="no"></span><button class="nx" title="다음 장">→</button>`;
+  ui.innerHTML = `<button class="fs ct" title="목차로 (C)">CONTENTS</button><button class="fs" title="전체화면">FULL</button><button class="pv" title="이전 장">${arrow}</button><span class="no"></span><button class="nx" title="다음 장">${arrow}</button>`;
   deck.appendChild(ui);
   ui.querySelector(".pv").onclick = () => go(cur - 1);
   ui.querySelector(".nx").onclick = () => go(cur + 1);
@@ -38,7 +39,7 @@
   // 좌우 가장자리(96px): 커서가 ← → 동그라미로 바뀌고, 클릭하면 이전/다음 장
   const ecur = document.createElement("div");
   ecur.className = "ecur";
-  ecur.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 12h18M14.5 5.5 21 12l-6.5 6.5"/></svg>`;
+  ecur.innerHTML = arrow;
   document.body.appendChild(ecur);
   const edgeDir = (e) => { // -1 이전, 1 다음, 0 해당 없음
     if (deck.classList.contains("mdl-on") || document.body.classList.contains("editing")) return 0;

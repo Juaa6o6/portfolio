@@ -44,7 +44,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ui button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; opacity: .6; font-weight: 600; transition: opacity .3s; font-size: 15px; }
 .ui button:hover { opacity: 1; }
 .ui .fs { width: auto; padding: 0 14px; border-radius: 99px; }
-.ui :is(.pv, .nx) { font-size: 21px; line-height: 1; letter-spacing: 0; }
+.ui :is(.pv, .nx) { display: grid; place-items: center; }
+.ui :is(.pv, .nx) svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui .pv svg { transform: scaleX(-1); }
 .deck:has(.rgc.on) .ui, .deck:has(.rgc.on) .ui .no b { color: var(--white); } /* 로건 표지: 짙은 파랑 배경 */
 .deck:has(.etc.on, .mfc.on) .ui :is(button, .no) { opacity: 1; color: var(--ink); background: rgba(255,255,255,.88); border-color: transparent; } /* 사진 배경 표지 */
 .deck:has(.etc.on, .mfc.on) .ui .no { height: 40px; display: flex; align-items: center; gap: .3em; padding: 0 14px; border-radius: 99px; }
