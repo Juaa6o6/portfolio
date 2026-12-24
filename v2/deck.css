@@ -44,6 +44,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ui button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; opacity: .35; transition: opacity .3s; font-size: 15px; }
 .ui button:hover { opacity: 1; }
 .ui .fs { width: auto; padding: 0 14px; border-radius: 99px; }
+.deck:has(.rgc.on) .ui, .deck:has(.rgc.on) .ui .no b { color: var(--white); } /* 로건 표지: 짙은 파랑 배경 */
+.ui .ct { opacity: .6; font-weight: 600; }
+.deck:has(.etc.on, .mfc.on) .ui .ct { opacity: 1; color: var(--ink); background: rgba(255,255,255,.88); border-color: transparent; } /* 사진 배경 표지 */
+.ui .ct[hidden] { display: none; }
 .ui .no b { color: var(--ink); font-weight: 700; }
 .deck.is-dark .ui .no b { color: var(--white); }
 

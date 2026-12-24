@@ -8,19 +8,23 @@
   addEventListener("resize", fit);
   fit();
 
+  const tocI = slides.findIndex((s) => s.classList.contains("toc")); // 목차 장 (CONTENTS 버튼·C 키)
+
   // 최소 UI
   const ui = document.createElement("div");
   ui.className = "ui";
-  ui.innerHTML = `<button class="fs" title="전체화면">FULL</button><button class="pv" title="이전 장">←</button><span class="no"></span><button class="nx" title="다음 장">→</button>`;
+  ui.innerHTML = `<button class="fs ct" title="목차로 (C)">CONTENTS</button><button class="fs" title="전체화면">FULL</button><button class="pv" title="이전 장">←</button><span class="no"></span><button class="nx" title="다음 장">→</button>`;
   deck.appendChild(ui);
   ui.querySelector(".pv").onclick = () => go(cur - 1);
   ui.querySelector(".nx").onclick = () => go(cur + 1);
   
-  ui.querySelector(".fs:not(.ed)").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  ui.querySelector(".ct").onclick = () => go(tocI);
+  ui.querySelector(".fs:not(.ed):not(.ct)").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
   addEventListener("keydown", (e) => {
     if (document.activeElement?.isContentEditable) return; // 편집 중에는 장 이동 안 함
     if (["ArrowRight", "PageDown", " "].includes(e.key)) go(cur + 1);
     if (["ArrowLeft", "PageUp"].includes(e.key)) go(cur - 1);
+    if (e.code === "KeyC" && !e.ctrlKey && !e.metaKey && !e.altKey) go(tocI);
   });
   // #번호 또는 #이름(data-name, 예: #echoturtle) → 장 위치
   const hashIndex = () => {
@@ -69,6 +73,7 @@
     closeMdl();
     const s = slides[i];
     deck.classList.toggle("is-dark", s.classList.contains("dark"));
+    ui.querySelector(".ct").hidden = i <= tocI; // 목차 뒤 장에서만 보임
     // 영상: 지금 장의 영상만 재생
     // 영상: 클릭해야 재생, 장을 떠나면 멈추고 썸네일로 되돌림
     deck.querySelectorAll("video").forEach((v) => { if (!s.contains(v) && (v.currentTime > 0 || !v.paused)) { v.pause(); v.load(); v.parentElement.classList.remove("playing"); } });
